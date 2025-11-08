@@ -1,0 +1,49 @@
+# Time Series Anomaly Detection Configuration
+
+# Data generation parameters
+data:
+  n_points: 200
+  noise_scale: 0.2
+  anomaly_positions: [50, 120, 160]
+  anomaly_magnitudes: [3, -2, 2.5]
+  seed: 42
+
+# Model parameters
+models:
+  # Statistical methods
+  rolling_window: 10
+  z_score_threshold: 3
+  
+  # Autoencoder
+  autoencoder:
+    sequence_length: 20
+    hidden_dim: 16
+    latent_dim: 8
+    learning_rate: 0.01
+    epochs: 50
+    
+  # Isolation Forest
+  isolation_forest:
+    contamination: 0.1
+    random_state: 42
+    
+  # LSTM Autoencoder
+  lstm_autoencoder:
+    sequence_length: 20
+    hidden_dim: 64
+    num_layers: 2
+    learning_rate: 0.001
+    epochs: 100
+    batch_size: 32
+
+# Visualization
+visualization:
+  figure_size: [12, 6]
+  dpi: 100
+  style: "seaborn-v0_8"
+  
+# Logging
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+  file: "logs/anomaly_detection.log"
